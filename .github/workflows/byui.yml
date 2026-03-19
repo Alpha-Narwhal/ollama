@@ -1,0 +1,25 @@
+name: Final BYUI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types: [closed]
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: deployollama
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+
+
